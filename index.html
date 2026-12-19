@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Monika’s Quest · GATE 2028</title>
+<meta name="claude:search" content="A personal GATE 2028 Chemical Engineering study tracker. Shows a live countdown to the exam, a start/stop study session timer, all 82 syllabus topics with theory, PYQ and revision ticks, the month-by-month plan, mock and error logs, and a step-by-step rescue flow for when focus slips. Teal and amber study-desk look, works on phones.">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/favicon.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="theme-color" content="#12363a"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Monika Quest">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Instrument+Sans:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#edf3f1;--sf:#fff;--ink:#14292c;--mut:#5a6f72;--ln:#d2deda;--ac:#0f6b6b;--on:#fff;--hi:#e9a62a;--ok:#2d8a58;--wn:#c4472f;--hd:#12363a;--hdt:#f2f7f5;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0c1819;--sf:#142527;--ink:#e6f0ee;--mut:#93aaaa;--ln:#27403f;--ac:#4fc1b6;--on:#06201f;--hd:#091213;--ok:#5cc58b;--wn:#ee826c}}
+:root[data-theme="dark"]{--bg:#0c1819;--sf:#142527;--ink:#e6f0ee;--mut:#93aaaa;--ln:#27403f;--ac:#4fc1b6;--on:#06201f;--hd:#091213;--ok:#5cc58b;--wn:#ee826c}
+html{color-scheme:light dark;scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Instrument Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;margin:0;font-weight:700}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--ln);background:var(--sf);border-radius:10px;padding:.5rem .9rem}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--hi);outline-offset:2px}
+.pr{background:var(--ac);color:var(--on);border-color:var(--ac);font-weight:600}
+.hero{background:var(--hd);color:var(--hdt);padding:1.2rem 1rem 1rem}
+.w{max-width:760px;margin:0 auto}
+.hero small{opacity:.75}
+.cd{display:flex;gap:.6rem;margin:.4rem 0;font-family:Fraunces,serif}
+.cd div{text-align:center;min-width:3.4rem}
+.cd b{display:block;font-size:clamp(2rem,10vw,3.4rem);line-height:1;color:var(--hi);font-variant-numeric:tabular-nums}
+.cd span{font:.75rem "Instrument Sans";opacity:.75}
+.hero input{background:transparent;border:1px solid #fff4;border-radius:8px;padding:.2rem .4rem;color:inherit}
+nav{display:flex;gap:.25rem;overflow-x:auto;padding:.5rem 1rem;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);z-index:5;border-bottom:1px solid var(--ln)}
+nav button{white-space:nowrap;border:0;background:none;border-radius:99px}
+nav button[aria-current=true]{background:var(--ac);color:var(--on);font-weight:600}
+main{padding:1rem;max-width:760px;margin:0 auto}
+.c{background:var(--sf);border:1px solid var(--ln);border-radius:14px;padding:1rem;margin-bottom:1rem}
+.mut{color:var(--mut);font-size:.9rem}
+.bar{height:8px;background:var(--ln);border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ac)}
+.row{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+.sp{justify-content:space-between}
+.big{font:700 2.4rem Fraunces,serif;font-variant-numeric:tabular-nums}
+details{border-top:1px solid var(--ln)}
+summary{padding:.8rem 0;cursor:pointer;list-style:none}
+.tp{padding:.7rem 0;border-top:1px dashed var(--ln)}
+.dot{width:30px;height:30px;padding:0;border-radius:50%;flex:none;font-weight:700}
+.s1{background:var(--hi);border-color:var(--hi);color:#1c1500}.s2{background:var(--ok);border-color:var(--ok);color:#fff}
+.ch{padding:.2rem .6rem;border-radius:99px;font-size:.85rem}
+.ch[aria-pressed=true]{background:var(--ac);color:var(--on);border-color:var(--ac)}
+.tag{font-size:.75rem;padding:.05rem .5rem;border-radius:99px;border:1px solid var(--ln);color:var(--mut)}
+.wn{color:var(--wn);font-weight:600}
+input,select,textarea{background:var(--bg);border:1px solid var(--ln);border-radius:8px;padding:.45rem .6rem;max-width:100%}
+.fm{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.5rem}
+.rs{background:var(--wn);color:#fff;border-color:var(--wn);font-weight:600;width:100%;padding:.9rem}
+.ring{width:130px;height:130px;border-radius:50%;background:var(--ac);margin:1rem auto;opacity:.5;animation:br 8s ease-in-out infinite}
+@keyframes br{50%{transform:scale(1.35);opacity:.9}}
+@media(prefers-reduced-motion:reduce){.ring{animation:none}}
+.sc{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.9rem}td,th{padding:.4rem;border-bottom:1px solid var(--ln);text-align:left;vertical-align:top}
+.av{width:54px;height:54px;border-radius:50%;padding:0;border:2px solid var(--hi);overflow:hidden;font-size:1.8rem;line-height:1;flex:none;display:grid;place-items:center;background:var(--ac)}.av img{width:100%;height:100%;object-fit:cover}.av.sm{width:64px;height:64px}.av[aria-pressed=true]{outline:3px solid var(--hi)}.x{border:0;background:none;color:var(--mut)}.tg{display:flex;gap:.6rem;align-items:center;padding:.55rem 0;border-top:1px dashed var(--ln)}.tg.d span{text-decoration:line-through;color:var(--mut)}.cur{background:color-mix(in srgb,var(--hi) 22%,transparent)}
+</style></head>
+<body>
+<header class="hero"><div class="w">
+<div id="hd"></div>
+<div class="cd" id="cd" aria-live="off"></div>
+<small>Exam date (edit if the official date differs): <input type="date" id="ex"></small>
+</div></header>
+<nav id="nv"></nav>
+<main id="m"></main>
+<script>
+const D=[
+["Engineering Mathematics",12.25,"2027-02-15",["Linear algebra|E|Rank, linear systems, eigenvalues","Calculus|M|Limits, maxima/minima, partial derivatives","Vector calculus|M|Gradient, divergence, curl, integral theorems","Differential equations (ODE, PDE)|M|First order, constant coefficient, separation of variables","Complex variables|E|Polar form, triangle inequality","Probability and statistics|E|Bayes, distributions, regression","Numerical methods|E|Newton-Raphson, integration, ODE steps","Basic AI/ML: regression, PCA|E|In the 2027 outline: confirm in the official PDF"]],
+["Process Calculations",2.92,"2027-02-28",["Units, basis, stoichiometry|E|Foundation for every core subject","Material balances with and without reaction|M|Multi-unit systems","Recycle, bypass, purge|M|Practise until error-free","Degrees of freedom analysis|M|Short conceptual questions","Energy balances, combustion|M|Heat of reaction, reference states"]],
+["Fluid Mechanics",7,"2027-03-31",["Fluid statics, surface tension|E|Manometers","Newtonian and non-Newtonian fluids|E|Rheology curves","Kinematics, Bernoulli, momentum balance|M|Core numerical source","Shell balances, Navier-Stokes|T|Laminar velocity profiles","Dimensional analysis|E|Pi theorem","Pipe flow, friction, fittings|M|Friction factor, head loss","Boundary layer theory|T|Thickness, drag scaling","Pumps, compressors, flow meters|M|NPSH, orifice, venturi","Packed and fluidised beds|M|Ergun, minimum fluidisation"]],
+["Heat Transfer",8.67,"2027-04-30",["Steady conduction, resistances, fins|E|Critical radius, fins","Unsteady conduction|M|Lumped capacitance","Convection correlations, thermal boundary layer|M|Nu, Pr, Gr","Radiation|M|View factors, shields","Boiling and condensation|M|Boiling regimes, Nusselt film","Heat exchangers (LMTD, NTU)|M|LMTD correction, effectiveness","Evaporators|E|Single and multiple effect"]],
+["Thermodynamics",8.25,"2027-05-31",["First law: closed and open systems|E|Steady-flow energy equation","Second law, entropy, cycles|M|Carnot, entropy generation","PVT behaviour, equations of state|M|Virial, cubic EOS","Property relations, residual properties|T|Maxwell relations","Partial molar properties, fugacity|T|Gibbs-Duhem","Excess properties, activity models|T|Margules, van Laar","Vapour-liquid equilibrium|M|Raoult, bubble and dew point, azeotropes","Reaction equilibrium|M|K and temperature dependence"]],
+["Mass Transfer",10.5,"2027-07-15",["Fick’s law, molecular diffusion|E|Equimolar and stagnant film","Mass transfer coefficients, interphase theories|M|Film, penetration, surface renewal","Heat, mass, momentum analogies|M|Sh, Sc, j-factor","Distillation (McCabe-Thiele, flash)|M|Highest priority in this subject","Absorption and stripping, HTU-NTU|M|Operating line, minimum flow","Liquid-liquid extraction, leaching|T|Ternary diagrams","Humidification, cooling towers|T|Psychrometry","Drying|E|Rate periods","Adsorption, crystallisation|E|Isotherms","Membrane separations|E|Flux relations"]],
+["Reaction Engineering",11.58,"2027-08-31",["Rate laws, Arrhenius, mechanisms|E|Integrated rate equations","Batch, CSTR, PFR design|M|Design equations","Reactors in series/parallel, recycle|M|Levenspiel plots","Multiple reactions, selectivity, yield|M|Selectivity strategies","Non-isothermal reactors|T|Energy balance, multiple steady states","Residence time distribution, non-ideal reactors|M|E and F curves, models","Enzyme and microbial kinetics|E|Michaelis-Menten","Heterogeneous catalysis, adsorption kinetics|T|LHHW rate forms","Diffusion in pellets, effectiveness factor|T|Thiele modulus","Non-catalytic reactions, deactivation|M|Shrinking core"]],
+["Instrumentation & Control",8.92,"2027-09-30",["Sensors and measurement|E|T, P, flow, level","Process modelling, Laplace transforms|M|Deviation variables","First, second order and dead time responses|M|Step and ramp responses","P, PI, PID and closed loop transfer functions|M|Offset","Stability: Routh, root locus|M|Routh array","Frequency response: Bode, Nyquist|T|Gain and phase margin","Tuning, cascade, feedforward, control valves|E|Concept questions"]],
+["Mechanical Operations",3.5,"2027-10-10",["Particle size analysis, size reduction|E|Crushing laws","Screening, classification, settling|M|Stokes, hindered settling","Filtration|M|Constant pressure equation","Centrifuges and cyclones|E|Standard formulas","Mixing, agitation, solids conveying|E|Power number"]],
+["Plant Design & Economics",4,"2027-10-20",["Cost estimation, cost indices|E|Six-tenths rule","Interest, depreciation, taxes|E|Quick marks","Cash flow, NPV, IRR, payback|M|Discounting","Optimisation, equipment sizing|M|Optimum size"]],
+["Chemical Technology",5.17,"2027-10-31",["Inorganic: sulphuric, nitric, chlor-alkali, cement|E|Flowsheets, catalysts, conditions","Fertilisers: ammonia, urea, phosphates|E|Flowsheets, catalysts, conditions","Natural products: pulp, sugar, oils|E|Process steps","Petroleum refining and petrochemicals|M|Cracking, reforming","Polymers|E|Monomers, processes"]],
+["General Aptitude",15,"2027-12-31",["Verbal aptitude|E|30 minutes a week","Quantitative aptitude|E|30 minutes a week","Analytical aptitude|E|Past papers","Spatial aptitude|E|Folding, rotation, patterns"]]];
+const P=[["16–31 Dec 2026","Baseline","Attempt GATE 2026 CH paper cold; note weak areas; fix daily slots",20,"1 baseline","Past papers","2026-12-16"],
+["1 Jan – 15 Feb 2027","Engineering Maths","Theory, topic PYQs, formula sheet; aptitude weekly",28,"–","Kreyszig","2027-01-01"],
+["16–28 Feb 2027","Process Calculations","All balance problems error-free",28,"–","Felder & Rousseau; Himmelblau","2027-02-16"],
+["Mar 2027","Fluid Mechanics","Theory, PYQs, short notes",30,"–","Cengel & Cimbala; McCabe Smith","2027-03-01"],
+["Apr 2027","Heat Transfer","Theory, PYQs; revise Maths",30,"–","Incropera; Holman","2027-04-01"],
+["May 2027","Thermodynamics","Theory, PYQs; revise FM",32,"–","Smith, Van Ness & Abbott","2027-05-01"],
+["1 Jun – 15 Jul 2027","Mass Transfer","Theory, PYQs; revise HT",32,"–","Treybal; Seader","2027-06-01"],
+["16 Jul – 31 Aug 2027","Reaction Engineering","Theory, PYQs; revise Thermo",32,"–","Levenspiel; Fogler","2027-07-16"],
+["Sep 2027","Instrumentation & Control","Theory, PYQs; revise MT",32,"1 a month","Seborg; Stephanopoulos","2027-09-01"],
+["Oct 2027","Mech Ops, Design, Chem Tech","Finish syllabus; flowsheet notes",35,"2","McCabe Smith; Peters & Timmerhaus; Dryden","2027-10-01"],
+["Nov 2027","Revision 1 + PYQs","Timed 2007–2026 papers; clear error log",40,"1 a week","Own notes","2027-11-01"],
+["Dec 2027","Mocks + weak areas","Analyse each mock the same day",40,"2 a week","Test series","2027-12-01"],
+["Jan 2028","Revision 2 + mocks","Same slot as the real exam; target 90+",40,"3 a week","Short notes","2028-01-01"],
+["1 Feb 2028 – exam","Taper","Formula sheets, error log, sleep",25,"1 light","Short notes","2028-02-01"]];
+const LV={E:"Easy",M:"Medium",T:"Tough"},ST=["Theory","PYQs","Rev 1","Rev 2"],ET=["Concept","Formula","Calculation","Misread","Time"];
+const T=[];D.forEach((s,si)=>s[3].forEach(x=>{const[n,l,f]=x.split("|");T.push({n,l,f,si,id:T.length})}));
+const K="monika-quest-v1";
+let S={t:{},ex:"2028-02-05",log:{},tm:{},d:{},mocks:[],errs:[],plan:{},sess:null,tg:{},goal:6,av:"photo"};
+try{const r=localStorage.getItem(K);if(r)S=Object.assign(S,JSON.parse(r))}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const $=id=>document.getElementById(id),esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const td=()=>new Date().toLocaleDateString("en-CA");
+let tab="today",open={},rs=null;
+const V=i=>S.t[i]||{s:[0,0,0,0],p:0};
+const pr=i=>V(i).s.reduce((a,b)=>a+b,0)/4;
+const stat=i=>{const v=V(i);return v.s.every(x=>x)?2:(v.s.some(x=>x)||v.p)?1:0};
+const sp=si=>{const a=T.filter(t=>t.si==si);return a.reduce((x,t)=>x+pr(t.id),0)/a.length};
+const ready=()=>D.reduce((x,s,i)=>x+s[1]*sp(i),0)/D.reduce((x,s)=>x+s[1],0);
+const mins=d=>S.log[d]||0,fmt=m=>m>=60?Math.floor(m/60)+"h "+Math.round(m%60)+"m":Math.round(m)+"m";
+const streak=()=>{let n=0,d=new Date();if(!mins(td()))d.setDate(d.getDate()-1);while(mins(d.toLocaleDateString("en-CA"))){n++;d.setDate(d.getDate()-1)}return n};
+const exT=()=>new Date(S.ex+"T09:00:00+05:30").getTime();
+function tick(){const l=Math.max(0,exT()-Date.now()),p=(n,u)=>`<div><b>${String(n).padStart(2,"0")}</b><span>${u}</span></div>`;
+$("cd").innerHTML=p(Math.floor(l/864e5),"days")+p(Math.floor(l/36e5)%24,"hours")+p(Math.floor(l/6e4)%60,"min")+p(Math.floor(l/1e3)%60,"sec");
+const e=$("el");if(e&&S.sess)e.textContent=el(Date.now()-S.sess.at)}
+const el=ms=>{const s=Math.floor(ms/1e3);return[Math.floor(s/3600),Math.floor(s/60)%60,s%60].map(x=>String(x).padStart(2,"0")).join(":")};
+const AV=[["photo",""],["owl","🦉","#4a3f8f"],["fox","🦊","#b4562a"],["rocket","🚀","#1f5f99"],["flask","⚗️","#0f6b6b"],["star","🌟","#8a6a10"],["cat","🐱","#8a3f66"],["butterfly","🦋","#2b7a5b"]];
+const avt=(c="")=>{const a=AV.find(x=>x[0]==S.av)||AV[0];return a[0]=="photo"?`<img src="icons/monika.jpg" alt="">`:`<span style="background:${a[2]};width:100%;height:100%;display:grid;place-items:center">${a[1]}</span>`};
+const RK=[[10,"Apprentice"],[30,"Explorer"],[55,"Scholar"],[80,"Strategist"],[95,"Finalist"],[101,"AIR 1 contender"]];
+function hdr(){const r=Math.round(ready()*100);$("hd").innerHTML=`<div class="row"><button class="av" id="av" data-a="pk" aria-label="Change avatar">${avt()}</button><div><small>Monika’s Quest · GATE Chemical Engineering 2028</small><div><b>${RK.find(x=>r<x[0])[1]}</b> <small>· ${r}% ready</small></div></div></div>`}
+let pk=false;
+function picker(){return`<div class="c"><h3>Choose your avatar</h3><div class="row" style="margin-top:.6rem">${AV.map(a=>`<button class="av sm" data-a="setav" data-k="${a[0]}" aria-pressed="${S.av==a[0]}" aria-label="${a[0]}" style="${a[2]?"background:"+a[2]:""}">${a[0]=="photo"?'<img src="icons/monika.jpg" alt="">':a[1]}</button>`).join("")}</div><p class="mut">Your title rises as readiness grows: Apprentice, Explorer, Scholar, Strategist, Finalist, AIR 1 contender.</p></div>`}
+const tgs=()=>S.tg[td()]||[];
+function targets(){const t=td(),L=tgs(),dn=L.filter(x=>x.z==2).length,g=S.goal*60,m=mins(t),yd=new Date();yd.setDate(yd.getDate()-1);const un=(S.tg[yd.toLocaleDateString("en-CA")]||[]).filter(x=>x.z<2);
+const nx=T.filter(x=>stat(x.id)<2).slice(0,4);
+return`<div class="c"><div class="row sp"><h3>Today’s hour goal</h3><label class="mut">Hours <input type="number" min="1" max="16" step="0.5" style="width:4.5rem" data-a="goal" value="${S.goal}"></label></div><div class="bar"><i style="width:${Math.min(100,m/g*100)}%"></i></div><p class="mut">${fmt(m)} of ${S.goal}h studied</p></div>
+<div class="c"><div class="row sp"><h3>Today’s targets</h3><b>${dn}/${L.length} done</b></div>
+${L.map((x,i)=>`<div class="tg ${x.z==2?"d":""}"><button class="dot s${x.z}" data-a="tdot" data-i="${i}" aria-label="Status: ${["not started","in progress","done"][x.z]}. Tap to change">${["","…","✓"][x.z]}</button><span style="flex:1">${esc(x.t)}</span><span class="mut">${["","In progress","Done"][x.z]}</span><button class="x" data-a="tdel" data-i="${i}" aria-label="Delete target">✕</button></div>`).join("")||'<p class="mut">No targets yet. Add what you want to finish today.</p>'}
+<div class="row" style="margin-top:.8rem"><input id="tn" placeholder="e.g. Finish 20 PYQs on Linear algebra" style="flex:1;min-width:200px"><button class="pr" data-a="tadd">Add target</button></div>
+<p class="mut" style="margin:.8rem 0 .3rem">Quick add from your syllabus</p><div class="row">${nx.map(x=>`<button class="ch" data-a="tq" data-i="${x.id}">${esc(x.n)}</button>`).join("")}</div>
+${un.length?`<p><button data-a="tcar">Bring in ${un.length} unfinished from yesterday</button></p>`:""}</div>`}
+function nav(){const t=[["today","Today"],["targets","Targets"],["topics","Topics"],["plan","Plan"],["mocks","Mocks & errors"],["rescue","I’m distracted"]];
+$("nv").innerHTML=t.map(([k,l])=>`<button data-a="tab" data-k="${k}" aria-current="${tab==k}">${l}</button>`).join("")}
+const topicOpts=sel=>D.map((s,si)=>`<optgroup label="${esc(s[0])}">`+T.filter(t=>t.si==si&&stat(t.id)<2).map(t=>`<option value="${t.id}"${sel==t.id?" selected":""}>${esc(t.n)}</option>`).join("")+"</optgroup>").join("");
+function sessCard(){const s=S.sess;
+if(s)return`<div class="c"><h3>Session running</h3><div class="big" id="el">${el(Date.now()-s.at)}</div><p class="mut">${s.k>=0?esc(T[s.k].n):"Open study"}</p><button class="pr" data-a="stop">Stop and save</button></div>`;
+return`<div class="c"><h3>Start a study session</h3><p class="mut">Pick what you’re working on, then press start. Time is saved to today and to that topic.</p><div class="row"><select id="ps"><option value="-1">Open study</option>${topicOpts()}</select><button class="pr" data-a="start">Start</button></div></div>`}
+function today(){const t=td(),cur=[...P].reverse().find(p=>p[6]<=t)||P[0];
+const nx=T.filter(x=>stat(x.id)<2).slice(0,4),red=T.filter(x=>V(x.id).a&&V(x.id).a<85);
+return sessCard()+`<div class="c"><div class="row sp"><div><div class="mut">Studied today</div><div class="big">${fmt(mins(t))}</div></div><div><div class="mut">Day streak</div><div class="big">${streak()}</div></div><div><div class="mut">Distractions beaten</div><div class="big">${S.d[t]||0}</div></div></div></div>
+<div class="c"><div class="row sp"><h3>Today’s targets</h3><b>${tgs().filter(x=>x.z==2).length}/${tgs().length} done</b></div><button data-a="tab" data-k="targets">Open targets</button></div>
+<div class="c"><div class="row sp"><h3>Weighted readiness</h3><b>${Math.round(ready()*100)}%</b></div><div class="bar"><i style="width:${ready()*100}%"></i></div><p class="mut">Target 90 marks. Last year’s AIR 1 scored 87.32 (unofficial). Subjects count by their average marks, so Maths and Reaction Engineering move this the most.</p></div>
+<div class="c"><h3>Now: ${esc(cur[1])}</h3><p>${esc(cur[2])}</p><p class="mut">${cur[3]} hours a week · mocks: ${esc(cur[4])} · books: ${esc(cur[5])}</p><h3 style="font-size:1.05rem;margin-top:1rem">Next topics</h3>${nx.map(x=>`<div class="tp"><b>${esc(x.n)}</b> <span class="tag">${D[x.si][0]}</span><div class="mut">${esc(x.f)}</div></div>`).join("")}</div>
+${red.length?`<div class="c"><h3 class="wn">Redo PYQs</h3>${red.map(x=>`<div class="tp">${esc(x.n)} <span class="wn">${V(x.id).a}%</span></div>`).join("")}</div>`:""}
+<div class="c"><h3>Subjects</h3>${D.map((s,i)=>`<div class="tp"><div class="row sp"><span>${esc(s[0])}</span><span class="mut">${s[1]} avg marks · by ${s[2]}</span></div><div class="bar"><i style="width:${sp(i)*100}%"></i></div></div>`).join("")}</div>`}
+function topics(){const t=td();return D.map((s,si)=>{const a=T.filter(x=>x.si==si),dn=a.filter(x=>stat(x.id)==2).length,late=s[2]<t&&dn<a.length;
+return`<div class="c" style="padding:0 1rem"><details data-si="${si}"${open[si]?" open":""}><summary><div class="row sp"><b>${esc(s[0])}</b><span class="${late?"wn":"mut"}">${dn}/${a.length} done · by ${s[2]}</span></div><div class="bar"><i style="width:${sp(si)*100}%"></i></div></summary>${a.map(x=>{const v=V(x.id),z=stat(x.id);
+return`<div class="tp"><div class="row"><button class="dot s${z}" data-a="dot" data-i="${x.id}" aria-label="Status: ${["not started","in progress","done"][z]}. Tap to change">${["","…","✓"][z]}</button><div style="flex:1;min-width:150px"><b>${esc(x.n)}</b><div class="mut">${esc(x.f)}</div></div><span class="tag">${LV[x.l]}</span>${si>=7&&si<=9?'<span class="tag">Tier B</span>':""}</div>
+<div class="row" style="margin-top:.5rem">${ST.map((n,k)=>`<button class="ch" data-a="st" data-i="${x.id}" data-k="${k}" aria-pressed="${!!v.s[k]}">${n}</button>`).join("")}<label class="mut">PYQ accuracy <input type="number" min="0" max="100" style="width:4.5rem" data-a="acc" data-i="${x.id}" value="${v.a??""}"></label>${v.a&&v.a<85?'<span class="wn">Redo PYQs</span>':""}${S.tm[x.id]?`<span class="mut">${fmt(S.tm[x.id])} studied</span>`:""}</div></div>`}).join("")}</details></div>`}).join("")}
+const doneH=i=>"";
+function plan(){const t=td(),ci=P.map(p=>p[6]<=t).lastIndexOf(true);
+return`<div class="c sc"><table><tr><th>Period</th><th>Focus</th><th>Hrs/wk</th><th>Done</th></tr>${P.map((p,i)=>`<tr class="${i==ci?"cur":""}"><td>${p[0]}</td><td><b>${esc(p[1])}</b><div class="mut">${esc(p[2])}<br>Mocks: ${esc(p[4])} · ${esc(p[5])}</div></td><td>${p[3]}</td><td><input type="checkbox" data-a="pl" data-i="${i}" ${S.plan[i]?"checked":""} aria-label="Mark ${esc(p[1])} done"></td></tr>`).join("")}</table></div><p class="mut">The highlighted row is where you should be today.</p>`}
+function mocks(){const m=S.mocks;return`<div class="c"><h3>Log a mock test</h3><div class="fm"><input id="md" type="date" value="${td()}"><input id="mt" placeholder="Test name"><input id="ms" type="number" step="0.01" placeholder="Score /100"><input id="ma" type="number" placeholder="Attempted"><input id="mc" type="number" placeholder="Correct"><input id="mn" type="number" step="0.01" placeholder="Marks lost to negatives"><select id="mw">${D.map(s=>`<option>${esc(s[0])}</option>`).join("")}</select><input id="mx" placeholder="Action before next test"></div><p><button class="pr" data-a="addm">Save mock</button></p>
+${m.length?`<div class="sc"><table><tr><th>Date</th><th>Test</th><th>Score</th><th>Accuracy</th><th>Gap to 90</th><th>Weakest</th></tr>${m.map(x=>`<tr><td>${x.d}</td><td>${esc(x.t)}<div class="mut">${esc(x.x)}</div></td><td>${x.s}</td><td>${x.a?Math.round(x.c/x.a*100)+"%":"–"}</td><td>${(90-x.s).toFixed(1)}</td><td>${esc(x.w)}</td></tr>`).join("")}</table></div>`:'<p class="mut">No mocks yet. Your first one is the baseline: GATE 2026 CH, attempted cold.</p>'}</div>
+<div class="c"><h3>Error log</h3><div class="fm"><input id="ed" type="date" value="${td()}"><select id="et"><option value="-1">Topic</option>${topicOpts()}</select><input id="es" placeholder="Source (paper, book)"><select id="ey">${ET.map(x=>`<option>${x}</option>`).join("")}</select><input id="ew" placeholder="What went wrong"><input id="em" placeholder="Correct method"><input id="er" type="date" title="Re-attempt on"></div><p><button class="pr" data-a="adde">Save error</button></p>
+${S.errs.map((x,i)=>`<div class="tp"><div class="row sp"><b>${esc(x.t>=0?T[x.t].n:"General")}</b><span class="tag">${x.y}</span></div><div>${esc(x.w)}</div><div class="mut">Fix: ${esc(x.m)} · ${esc(x.s)} · ${x.d}${x.r?" · retry "+x.r:""}</div><label><input type="checkbox" data-a="sol" data-i="${i}" ${x.ok?"checked":""}> Solved on retry</label></div>`).join("")||'<p class="mut">Nothing logged. Every wrong answer goes here with the correct method.</p>'}</div>`}
+const PULL={"Phone or social media":"Put the phone in another room, face down, before anything else. Then close every tab that isn’t your study material.","Tired":"Drink water and stand up for two minutes. If it’s late, sleep: a rested hour beats a foggy three.","Stuck on a problem":"Write the exact line where you got stuck. Ten more minutes, then log it in the error log and move to the next question.","Worried about the exam":"Open the Plan tab. Worry shrinks when you see the next step is small and already scheduled.","Bored":"Switch mode: from reading to solving a PYQ, or from theory to a formula sheet. Same topic, new task.","Something else":"Write the thing on paper so it stops circling. Then pick one tiny task."};
+function rescue(){if(!rs)return`<div class="c"><h3>Losing focus? That’s normal.</h3><p class="mut">It takes under three minutes. Press the button, follow four steps, and you’re back at the desk.</p><button class="rs" data-a="rs0">I’m getting distracted</button></div><div class="c"><b>Beaten today: ${S.d[td()]||0}</b><div class="mut">Total: ${Object.values(S.d).reduce((a,b)=>a+b,0)}</div></div>`;
+const h=(n,t)=>`<div class="c"><div class="mut">Step ${n} of 4</div><h3>${t}</h3>`;
+if(rs.n==1)return h(1,"Stop. Breathe.")+`<div class="ring" aria-hidden="true"></div><p class="mut" style="text-align:center">In while it grows, out while it shrinks. Five slow breaths.</p><button class="pr" data-a="rn">Done, next</button></div>`;
+if(rs.n==2)return h(2,"What pulled you away?")+Object.keys(PULL).map(k=>`<p><button data-a="pull" data-k="${esc(k)}" style="width:100%;text-align:left">${k}</button></p>`).join("")+`${rs.p?`<p><b>${esc(PULL[rs.p])}</b></p><button class="pr" data-a="rn">Done, next</button>`:""}</div>`;
+if(rs.n==3)return h(3,"Reset your space")+["Phone is out of reach","Only study material is open","Water is on the desk","I know my next small task"].map((x,i)=>`<p><label><input type="checkbox" data-a="chk" data-i="${i}" ${rs.c[i]?"checked":""}> ${x}</label></p>`).join("")+`<button class="pr" data-a="rn" ${rs.c.every(x=>x)?"":"disabled"}>Next</button></div>`;
+return h(4,"Commit to 10 minutes")+`<p class="mut">Just ten. After that you can stop or keep going.</p><div class="row"><select id="ps"><option value="-1">Open study</option>${topicOpts()}</select><button class="pr" data-a="rgo">Start session</button></div></div>`}
+function render(){nav();hdr();$("m").innerHTML=(pk?picker():"")+{today,targets,topics,plan,mocks,rescue}[tab]();tick()}
+const G=id=>$(id).value;
+document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;const a=b.dataset.a,i=+b.dataset.i;
+if(a=="tab"){tab=b.dataset.k;render();scrollTo(0,0);return}
+if(a=="start"){S.sess={at:Date.now(),k:+G("ps")}}
+else if(a=="stop"){const m=(Date.now()-S.sess.at)/6e4,t=td();S.log[t]=mins(t)+m;if(S.sess.k>=0){S.tm[S.sess.k]=(S.tm[S.sess.k]||0)+m;const v=V(S.sess.k);v.p=1;S.t[S.sess.k]=v}S.sess=null}
+else if(a=="dot"){const v=V(i),z=stat(i);if(z==0){v.p=1}else if(z==1){v.s=[1,1,1,1]}else{v.s=[0,0,0,0];v.p=0}S.t[i]=v}
+else if(a=="st"){const v=V(i);v.s[+b.dataset.k]^=1;S.t[i]=v}
+else if(a=="addm"){S.mocks.unshift({d:G("md"),t:G("mt")||"Mock",s:+G("ms")||0,a:+G("ma")||0,c:+G("mc")||0,n:+G("mn")||0,w:G("mw"),x:G("mx")})}
+else if(a=="adde"){S.errs.unshift({d:G("ed"),t:+G("et"),s:G("es"),y:G("ey"),w:G("ew"),m:G("em"),r:G("er"),ok:0})}
+else if(a=="pk"){pk=!pk;render();return}
+else if(a=="setav"){S.av=b.dataset.k;pk=false}
+else if(a=="tadd"){const v=G("tn").trim();if(!v)return;(S.tg[td()]=tgs()).push({t:v,z:0})}
+else if(a=="tq"){(S.tg[td()]=tgs()).push({t:"Study: "+T[i].n,z:0})}
+else if(a=="tdot"){const x=tgs()[i];x.z=(x.z+1)%3}
+else if(a=="tdel"){tgs().splice(i,1)}
+else if(a=="tcar"){const y=new Date();y.setDate(y.getDate()-1);(S.tg[td()]=tgs()).push(...(S.tg[y.toLocaleDateString("en-CA")]||[]).filter(x=>x.z<2).map(x=>({t:x.t,z:0})))}
+else if(a=="rs0"){rs={n:1,c:[],p:null};S.d[td()]=(S.d[td()]||0)+1}
+else if(a=="rn")rs.n++;
+else if(a=="pull")rs.p=b.dataset.k;
+else if(a=="rgo"){S.sess={at:Date.now(),k:+G("ps")};rs=null;tab="today"}
+else return;
+save();render()});
+document.addEventListener("change",e=>{const b=e.target,a=b.dataset.a,i=+b.dataset.i;
+if(a=="goal"){S.goal=+b.value||6}
+else if(a=="acc"){const v=V(i);v.a=b.value===""?undefined:+b.value;S.t[i]=v}
+else if(a=="pl")S.plan[i]=b.checked?1:0;
+else if(a=="sol")S.errs[i].ok=b.checked?1:0;
+else if(a=="chk"){rs.c[i]=b.checked}
+else if(b.id=="ex"){if(b.value)S.ex=b.value;tick();save();return}
+else return;
+save();render()});
+document.addEventListener("toggle",e=>{const d=e.target;if(d.dataset&&d.dataset.si!==undefined)open[d.dataset.si]=d.open},true);
+document.addEventListener("keydown",e=>{if(e.key=="Enter"&&e.target.id=="tn"){const b=document.querySelector("[data-a=tadd]");b&&b.click()}});
+try{if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js")}catch(e){}
+$("ex").value=S.ex;render();setInterval(tick,1000);
+</script></body></html>
